@@ -18,7 +18,7 @@ export default function TelaAprendizRegistroPonto({ navigation }) {
       collection(db, "pontos"),
       where("usuarioId", "==", auth.currentUser.uid)
     );
-
+    ///Buscar e Agrupar Pontos por Dia
     const unsubscribe = onSnapshot(q, (snap) => {
       const pontos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       
@@ -52,7 +52,7 @@ export default function TelaAprendizRegistroPonto({ navigation }) {
 
     return () => unsubscribe();
   }, []);
-
+    ///Registrar Ponto
   const registrarPonto = async () => {
     try {
       const hoje = new Date().toLocaleDateString('pt-BR');
